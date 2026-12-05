@@ -1,6 +1,7 @@
 import argparse
 import json
 import hashlib
+import os
 import time
 from pathlib import Path
 
@@ -79,6 +80,8 @@ def _add_investigations(result, briefing, previous, settings_file=None, env_file
     try:
         path = Path(settings_file or PROJECT_ROOT / "config/investigation.json")
         settings = InvestigationSettings(**json.loads(path.read_text()))
+        if settings_file is None and settings.semantic_model_path is None:
+            settings.semantic_model_path = os.environ.get("COURTSIDE_SEMANTIC_MODEL_PATH") or None
         settings.validate()
         return investigate_briefing(result, briefing, previous, settings)
     except Exception:
