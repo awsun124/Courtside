@@ -164,7 +164,7 @@ HF_HUB_OFFLINE=1 .venv/bin/python -m courtside.evals.replay_search \
   --output artifacts/evals/semantic/briefing-replay.json
 ```
 
-Across those five briefings, both methods produced the same 18 summaries and respected restrictions on the other 49 story appearances. The top matches changed on all 18 searched stories, and 15 had differences in retrieved evidence or retrieval order. Citations and conflict flags were identical, and the replay found no new automatic check failures. The saved briefings include repeated coverage. Keyword search remains the daily default because this replay showed no change in the finished briefings.
+Across those five briefings, both methods produced the same 18 summaries and respected restrictions on the other 49 story appearances. The top matches changed on all 18 searched stories, and 15 had differences in retrieved evidence or retrieval order. Citations and conflict flags were identical, and the replay found no new automatic check failures. The saved briefings include repeated coverage. At this stage of the experiment, keyword search remained the daily default.
 
 ## Same-event summary expansion
 
@@ -172,4 +172,10 @@ The opt-in investigator now gives one newly retrieved article a chance to contri
 
 Replaying the same five briefings produced two additional citations across the 18 completed summaries. The Knicks–Cavaliers recap gained the final score and leading player stats. The Lakers–Hawks recap gained Luka Dončić's individual stat line. The other 16 summaries and all conflict flags stayed the same. All 49 restricted story appearances stayed restricted, and the replay found no new automatic check failures. This was a review of the supplemental details against saved sources.
 
-Use the same replay command with `--output artifacts/evals/semantic/briefing-expansion-replay.json` to save the comparison. The daily configuration still uses keyword search.
+Use the same replay command with `--output artifacts/evals/semantic/briefing-expansion-replay.json` to save the comparison.
+
+## Daily collection
+
+The daily GitHub Actions worker enables semantic search on every run. It installs the CPU model dependencies, caches the pinned MiniLM weights, and verifies the model before collecting news. Collection then loads the weights offline. If setup fails, the worker logs a warning and collects using keyword search. The investigator also falls back to keywords if ranking fails. Saved search traces identify the method used.
+
+The worker sets `COURTSIDE_SEMANTIC_MODEL_PATH` for the collection process. An explicit investigator settings file is used as supplied, which keeps local replay and regression comparisons reproducible.
