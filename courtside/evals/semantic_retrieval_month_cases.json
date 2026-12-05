@@ -1,0 +1,229 @@
+[
+  {
+    "id": "konknueppel-2026-11-04",
+    "query": "Was Kon Knueppel able to suit up against Brooklyn on Nov. 4?",
+    "as_of": "2026-11-04T18:10:00-05:00",
+    "game_date": "2026-11-04",
+    "expected": [
+      "nba:2026-11-04_06_00PM:konknueppel:CHA@BKN:2026-11-04"
+    ]
+  },
+  {
+    "id": "paolobanchero-2026-11-05",
+    "query": "Could Paolo Banchero play Phoenix on Nov. 5?",
+    "as_of": "2026-11-05T18:10:00-05:00",
+    "game_date": "2026-11-05",
+    "expected": [
+      "nba:2026-11-05_06_00PM:paolobanchero:ORL@PHX:2026-11-05"
+    ]
+  },
+  {
+    "id": "jocklandale-2026-11-06",
+    "query": "Was Jock Landale cleared to face Atlanta on Nov. 6?",
+    "as_of": "2026-11-06T18:10:00-05:00",
+    "game_date": "2026-11-06",
+    "expected": [
+      "nba:2026-11-06_06_00PM:jocklandale:WAS@ATL:2026-11-06"
+    ]
+  },
+  {
+    "id": "demarderozan-2026-11-07",
+    "query": "What was DeMar DeRozan\u2019s lineup status for Denver at Indiana on Nov. 7?",
+    "as_of": "2026-11-07T18:10:00-05:00",
+    "game_date": "2026-11-07",
+    "expected": [
+      "nba:2026-11-07_06_00PM:demarderozan:DEN@IND:2026-11-07"
+    ]
+  },
+  {
+    "id": "walkerkessler-2026-11-08",
+    "query": "Could Walker Kessler face Detroit on Nov. 8?",
+    "as_of": "2026-11-08T18:10:00-05:00",
+    "game_date": "2026-11-08",
+    "expected": [
+      "nba:2026-11-08_06_00PM:walkerkessler:LAL@DET:2026-11-08"
+    ]
+  },
+  {
+    "id": "jarrettallen-2026-11-09",
+    "query": "Was Jarrett Allen expected to play Charlotte on Nov. 9?",
+    "as_of": "2026-11-09T18:10:00-05:00",
+    "game_date": "2026-11-09",
+    "expected": [
+      "nba:2026-11-09_06_00PM:jarrettallen:CLE@CHA:2026-11-09"
+    ]
+  },
+  {
+    "id": "brandoningram-2026-11-10",
+    "query": "Could Brandon Ingram take the floor against Phoenix on Nov. 10?",
+    "as_of": "2026-11-10T18:10:00-05:00",
+    "game_date": "2026-11-10",
+    "expected": [
+      "nba:2026-11-10_06_00PM:brandoningram:LAC@PHX:2026-11-10"
+    ]
+  },
+  {
+    "id": "tjmcconnell-2026-11-11",
+    "query": "Was T.J. McConnell available against Washington on Nov. 11?",
+    "as_of": "2026-11-11T18:10:00-05:00",
+    "game_date": "2026-11-11",
+    "expected": [
+      "nba:2026-11-11_06_00PM:tjmcconnell:WAS@IND:2026-11-11"
+    ]
+  },
+  {
+    "id": "scottiebarnes-2026-11-12",
+    "query": "Was Scottie Barnes cleared for the 76ers game on Nov. 12?",
+    "as_of": "2026-11-12T18:10:00-05:00",
+    "game_date": "2026-11-12",
+    "expected": [
+      "nba:2026-11-12_06_00PM:scottiebarnes:TOR@PHI:2026-11-12"
+    ]
+  },
+  {
+    "id": "bronnyjames-2026-11-15",
+    "query": "Could Bronny James suit up in Phoenix on Nov. 15?",
+    "as_of": "2026-11-15T18:10:00-05:00",
+    "game_date": "2026-11-15",
+    "expected": [
+      "nba:2026-11-15_06_00PM:bronnyjames:LAL@PHX:2026-11-15"
+    ]
+  },
+  {
+    "id": "scottiebarnes-2026-11-17",
+    "query": "Was Scottie Barnes able to play against the Knicks on Nov. 17?",
+    "as_of": "2026-11-17T18:10:00-05:00",
+    "game_date": "2026-11-17",
+    "expected": [
+      "nba:2026-11-17_06_00PM:scottiebarnes:NYK@TOR:2026-11-17"
+    ]
+  },
+  {
+    "id": "tyresemaxey-2026-11-18",
+    "query": "How certain was Tyrese Maxey to play Orlando on Nov. 18?",
+    "as_of": "2026-11-18T18:10:00-05:00",
+    "game_date": "2026-11-18",
+    "expected": [
+      "nba:2026-11-18_06_00PM:tyresemaxey:PHI@ORL:2026-11-18"
+    ]
+  },
+  {
+    "id": "cadecunningham-2026-11-22",
+    "query": "Was Cade Cunningham cleared to face Atlanta on Nov. 22?",
+    "as_of": "2026-11-22T18:10:00-05:00",
+    "game_date": "2026-11-22",
+    "expected": [
+      "nba:2026-11-22_06_00PM:cadecunningham:DET@ATL:2026-11-22"
+    ]
+  },
+  {
+    "id": "cadecunningham-2026-11-24",
+    "query": "Was Cade Cunningham likely to play against Orlando on Nov. 24?",
+    "as_of": "2026-11-24T18:10:00-05:00",
+    "game_date": "2026-11-24",
+    "expected": [
+      "nba:2026-11-24_06_00PM:cadecunningham:DET@ORL:2026-11-24"
+    ]
+  },
+  {
+    "id": "cadecunningham-2026-11-27",
+    "query": "Could Cade Cunningham suit up against Milwaukee on Nov. 27?",
+    "as_of": "2026-11-27T18:10:00-05:00",
+    "game_date": "2026-11-27",
+    "expected": [
+      "nba:2026-11-27_06_00PM:cadecunningham:MIL@DET:2026-11-27"
+    ]
+  },
+  {
+    "id": "bronnyjames-2026-11-30",
+    "query": "Could Bronny James play against Houston on Nov. 30?",
+    "as_of": "2026-11-30T18:10:00-05:00",
+    "game_date": "2026-11-30",
+    "expected": [
+      "nba:2026-11-30_06_00PM:bronnyjames:LAL@HOU:2026-11-30"
+    ]
+  },
+  {
+    "id": "andrewwiggins-2026-12-01",
+    "query": "Was Andrew Wiggins cleared against the Hawks on Dec. 1?",
+    "as_of": "2026-12-01T18:10:00-05:00",
+    "game_date": "2026-12-01",
+    "expected": [
+      "nba:2026-12-01_06_00PM:andrewwiggins:ATL@MIA:2026-12-01"
+    ]
+  },
+  {
+    "id": "paulreed-2026-12-02",
+    "query": "How likely was Paul Reed to play Memphis on Dec. 2?",
+    "as_of": "2026-12-02T18:10:00-05:00",
+    "game_date": "2026-12-02",
+    "expected": [
+      "nba:2026-12-02_06_00PM:paulreed:MEM@DET:2026-12-02"
+    ]
+  },
+  {
+    "id": "westbrook-mentor",
+    "query": "Which UCLA alumnus was described as a mentor to younger NBA players?",
+    "as_of": "2026-11-08T18:10:00-05:00",
+    "expected": [
+      "news:15"
+    ]
+  },
+  {
+    "id": "knicks-cavs",
+    "query": "Who led the Knicks past Cleveland in the conference finals rematch?",
+    "as_of": "2026-11-08T18:10:00-05:00",
+    "expected": [
+      "news:170"
+    ]
+  },
+  {
+    "id": "hawks-wizards",
+    "query": "Who scored 28 for Atlanta in the NBA Cup win over Washington?",
+    "as_of": "2026-11-07T18:10:00-05:00",
+    "expected": [
+      "news:260"
+    ]
+  },
+  {
+    "id": "carr-first-basket",
+    "query": "Who helped Lakers rookie Cameron Carr get his first NBA basket?",
+    "as_of": "2026-11-10T18:10:00-05:00",
+    "expected": [
+      "news:220"
+    ]
+  },
+  {
+    "id": "warriors-streak",
+    "query": "How did Golden State extend its winning streak to eight against New Orleans?",
+    "as_of": "2026-11-10T18:10:00-05:00",
+    "expected": [
+      "news:280",
+      "news:430"
+    ]
+  },
+  {
+    "id": "rockets-nuggets",
+    "query": "Who led Houston in its 110\u2013100 victory over Denver?",
+    "as_of": "2026-11-10T18:10:00-05:00",
+    "expected": [
+      "news:435"
+    ]
+  },
+  {
+    "id": "flagg-pacers",
+    "query": "Which Dallas player had a historic performance in the win over Indiana?",
+    "as_of": "2026-11-10T18:10:00-05:00",
+    "expected": [
+      "news:420"
+    ]
+  },
+  {
+    "id": "celtics-sixers",
+    "query": "Who scored 36 when Boston beat Philadelphia?",
+    "as_of": "2026-11-11T18:10:00-05:00",
+    "expected": [
+      "news:620"
+    ]
+  }
+]
