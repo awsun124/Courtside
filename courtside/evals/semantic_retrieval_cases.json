@@ -1,0 +1,187 @@
+[
+  {
+    "id": "austinreaves-2026-11-09T17:00:00-05:00",
+    "query": "Could Austin Reaves suit up against Atlanta on November 9?",
+    "as_of": "2026-11-09T17:00:00-05:00",
+    "expected": [
+      "nba:2026-11-09_04_00PM:austinreaves:LAL@ATL:2026-11-09"
+    ]
+  },
+  {
+    "id": "austinreaves-2026-11-09T18:30:00-05:00",
+    "query": "Could Austin Reaves suit up against Atlanta on November 9?",
+    "as_of": "2026-11-09T18:30:00-05:00",
+    "expected": [
+      "nba:2026-11-09_06_15PM:austinreaves:LAL@ATL:2026-11-09"
+    ]
+  },
+  {
+    "id": "michaelajayi-2026-11-09T17:00:00-05:00",
+    "query": "Was Michael Ajayi cleared to play Cleveland on November 9?",
+    "as_of": "2026-11-09T17:00:00-05:00",
+    "expected": [
+      "nba:2026-11-09_04_00PM:michaelajayi:CLE@CHA:2026-11-09"
+    ]
+  },
+  {
+    "id": "michaelajayi-2026-11-09T18:30:00-05:00",
+    "query": "Was Michael Ajayi cleared to play Cleveland on November 9?",
+    "as_of": "2026-11-09T18:30:00-05:00",
+    "expected": [
+      "nba:2026-11-09_06_15PM:michaelajayi:CLE@CHA:2026-11-09"
+    ]
+  },
+  {
+    "id": "moussadiabate-2026-11-09T17:00:00-05:00",
+    "query": "Would Moussa Diabate be in the lineup against Cleveland on November 9?",
+    "as_of": "2026-11-09T17:00:00-05:00",
+    "expected": [
+      "nba:2026-11-09_04_00PM:moussadiabate:CLE@CHA:2026-11-09"
+    ]
+  },
+  {
+    "id": "moussadiabate-2026-11-09T18:30:00-05:00",
+    "query": "Would Moussa Diabate be in the lineup against Cleveland on November 9?",
+    "as_of": "2026-11-09T18:30:00-05:00",
+    "expected": [
+      "nba:2026-11-09_06_15PM:moussadiabate:CLE@CHA:2026-11-09"
+    ]
+  },
+  {
+    "id": "anthonydavis-2026-11-09T17:00:00-05:00",
+    "query": "Could Anthony Davis play against Detroit on November 9?",
+    "as_of": "2026-11-09T17:00:00-05:00",
+    "expected": [
+      "nba:2026-11-09_04_00PM:anthonydavis:WAS@DET:2026-11-09"
+    ]
+  },
+  {
+    "id": "anthonydavis-2026-11-09T18:30:00-05:00",
+    "query": "Could Anthony Davis play against Detroit on November 9?",
+    "as_of": "2026-11-09T18:30:00-05:00",
+    "expected": [
+      "nba:2026-11-09_06_15PM:anthonydavis:WAS@DET:2026-11-09"
+    ]
+  },
+  {
+    "id": "bilalcoulibaly-2026-11-09T17:00:00-05:00",
+    "query": "What was Bilal Coulibaly\u2019s availability against Detroit on November 9?",
+    "as_of": "2026-11-09T17:00:00-05:00",
+    "expected": [
+      "nba:2026-11-09_04_00PM:bilalcoulibaly:WAS@DET:2026-11-09"
+    ]
+  },
+  {
+    "id": "bilalcoulibaly-2026-11-09T18:30:00-05:00",
+    "query": "What was Bilal Coulibaly\u2019s availability against Detroit on November 9?",
+    "as_of": "2026-11-09T18:30:00-05:00",
+    "expected": [
+      "nba:2026-11-09_06_15PM:bilalcoulibaly:WAS@DET:2026-11-09"
+    ]
+  },
+  {
+    "id": "jocklandale-2026-11-09T17:00:00-05:00",
+    "query": "Was Jock Landale expected to suit up against the Lakers on November 9?",
+    "as_of": "2026-11-09T17:00:00-05:00",
+    "expected": [
+      "nba:2026-11-09_04_00PM:jocklandale:LAL@ATL:2026-11-09"
+    ]
+  },
+  {
+    "id": "jocklandale-2026-11-09T18:30:00-05:00",
+    "query": "Was Jock Landale expected to suit up against the Lakers on November 9?",
+    "as_of": "2026-11-09T18:30:00-05:00",
+    "expected": [
+      "nba:2026-11-09_06_15PM:jocklandale:LAL@ATL:2026-11-09"
+    ]
+  },
+  {
+    "id": "giannisantetokounmpo-2026-11-10T14:30:00-05:00",
+    "query": "How likely was Giannis Antetokounmpo to play against Utah on November 10?",
+    "as_of": "2026-11-10T14:30:00-05:00",
+    "expected": [
+      "nba:2026-11-10_02_00PM:giannisantetokounmpo:MIA@UTA:2026-11-10"
+    ]
+  },
+  {
+    "id": "laurimarkkanen-2026-11-10T14:30:00-05:00",
+    "query": "Could Lauri Markkanen suit up against Miami on November 10?",
+    "as_of": "2026-11-10T14:30:00-05:00",
+    "expected": [
+      "nba:2026-11-10_02_00PM:laurimarkkanen:MIA@UTA:2026-11-10"
+    ]
+  },
+  {
+    "id": "joshhart-2026-11-10T14:30:00-05:00",
+    "query": "Was Josh Hart cleared against Milwaukee on November 10?",
+    "as_of": "2026-11-10T14:30:00-05:00",
+    "expected": [
+      "nba:2026-11-10_02_00PM:joshhart:MIL@NYK:2026-11-10"
+    ]
+  },
+  {
+    "id": "tylerherro-2026-11-10T14:30:00-05:00",
+    "query": "What was Tyler Herro\u2019s availability against the Knicks on November 10?",
+    "as_of": "2026-11-10T14:30:00-05:00",
+    "expected": [
+      "nba:2026-11-10_02_00PM:tylerherro:MIL@NYK:2026-11-10"
+    ]
+  },
+  {
+    "id": "paolobanchero-2026-11-10T14:30:00-05:00",
+    "query": "Was Paolo Banchero set to face Sacramento on November 10?",
+    "as_of": "2026-11-10T14:30:00-05:00",
+    "expected": [
+      "nba:2026-11-10_02_00PM:paolobanchero:ORL@SAC:2026-11-10"
+    ]
+  },
+  {
+    "id": "bradleybeal-2026-11-10T14:30:00-05:00",
+    "query": "Could Bradley Beal play against Phoenix on November 10?",
+    "as_of": "2026-11-10T14:30:00-05:00",
+    "expected": [
+      "nba:2026-11-10_02_00PM:bradleybeal:LAC@PHX:2026-11-10"
+    ]
+  },
+  {
+    "id": "warriors-coaching",
+    "query": "Which injured Warriors guard dressed as a coach during the Pelicans game?",
+    "as_of": "2026-11-10T21:00:00-05:00",
+    "expected": [
+      "news:250",
+      "news:251"
+    ]
+  },
+  {
+    "id": "suns-goodwin",
+    "query": "Which Suns player was downgraded before the Spurs game in the saved update?",
+    "as_of": "2026-11-10T21:00:00-05:00",
+    "expected": [
+      "news:240"
+    ]
+  },
+  {
+    "id": "spurs-vassell",
+    "query": "Who was the likely starter in place of Devin Vassell against Phoenix?",
+    "as_of": "2026-11-10T21:00:00-05:00",
+    "expected": [
+      "news:241"
+    ]
+  },
+  {
+    "id": "bucks-preview",
+    "query": "What was Milwaukee\u2019s record over its first ten games before visiting the Knicks?",
+    "as_of": "2026-11-10T21:00:00-05:00",
+    "expected": [
+      "news:632"
+    ]
+  },
+  {
+    "id": "kings-preview",
+    "query": "What did the Kings preview say about Domantas Sabonis and Keegan Murray playing against the Magic?",
+    "as_of": "2026-11-10T21:00:00-05:00",
+    "expected": [
+      "news:324"
+    ]
+  }
+]

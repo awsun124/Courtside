@@ -1,0 +1,550 @@
+[
+  {
+    "id": "denver-memphis",
+    "category": "recap",
+    "query": "Who drove Denver\u2019s five-point win over Memphis on Nov. 12?",
+    "as_of": "2026-11-12T05:44:18+00:00",
+    "expected": [
+      "news:193"
+    ]
+  },
+  {
+    "id": "detroit-washington",
+    "category": "recap",
+    "query": "Find the recap of the Pistons edging the Wizards after two overtimes.",
+    "as_of": "2026-11-13T07:03:17+00:00",
+    "expected": [
+      "news:406"
+    ]
+  },
+  {
+    "id": "phoenix-charlotte",
+    "category": "recap",
+    "query": "Who scored 30 when Phoenix narrowly beat Charlotte?",
+    "as_of": "2026-11-13T06:50:01+00:00",
+    "expected": [
+      "news:414"
+    ]
+  },
+  {
+    "id": "houston-utah",
+    "category": "recap",
+    "query": "Find Houston\u2019s game against Utah where \u015eeng\u00fcn scored more than 40.",
+    "as_of": "2026-11-14T06:41:35+00:00",
+    "expected": [
+      "news:631"
+    ]
+  },
+  {
+    "id": "new-york-toronto",
+    "category": "recap",
+    "query": "Which two Knicks led the overtime win over Toronto?",
+    "as_of": "2026-11-16T04:28:39+00:00",
+    "expected": [
+      "news:1062"
+    ]
+  },
+  {
+    "id": "boston-dallas",
+    "category": "recap",
+    "query": "Which team set a first-quarter record in the blowout of Dallas?",
+    "as_of": "2026-11-16T04:33:00+00:00",
+    "expected": [
+      "news:1070"
+    ]
+  },
+  {
+    "id": "memphis-washington",
+    "category": "recap",
+    "query": "Who led Memphis when Washington lost its eighth straight game?",
+    "as_of": "2026-11-17T04:57:23+00:00",
+    "expected": [
+      "news:1313"
+    ]
+  },
+  {
+    "id": "denver-boston",
+    "category": "recap",
+    "query": "How did the Nuggets get out of a 17-point deficit against Boston?",
+    "as_of": "2026-11-19T07:52:11+00:00",
+    "expected": [
+      "news:1826"
+    ]
+  },
+  {
+    "id": "phoenix-sacramento",
+    "category": "recap",
+    "query": "Which Phoenix teammates each had 29 against Sacramento?",
+    "as_of": "2026-11-19T07:53:15+00:00",
+    "expected": [
+      "news:1834"
+    ]
+  },
+  {
+    "id": "san-antonio-new-orleans",
+    "category": "recap",
+    "query": "Find the game where Wembanyama scored 50 and grabbed 19 boards.",
+    "as_of": "2026-11-22T05:42:09+00:00",
+    "expected": [
+      "news:2565"
+    ]
+  },
+  {
+    "id": "portland-philadelphia",
+    "category": "recap",
+    "query": "Which Portland player put up 31 in the win over Philadelphia?",
+    "as_of": "2026-11-24T07:53:11+00:00",
+    "expected": [
+      "news:3060"
+    ]
+  },
+  {
+    "id": "boston-washington",
+    "category": "recap",
+    "query": "Find the roundup covering Boston holding off Washington and Detroit beating Orlando.",
+    "as_of": "2026-11-25T08:57:00+00:00",
+    "expected": [
+      "news:3290"
+    ]
+  },
+  {
+    "id": "clippers-pelicans",
+    "category": "recap",
+    "query": "Which team won the NBA Cup game between the Clippers and Pelicans by one?",
+    "as_of": "2026-11-28T07:09:28+00:00",
+    "expected": [
+      "news:4043",
+      "news:3996"
+    ]
+  },
+  {
+    "id": "toronto-denver",
+    "category": "recap",
+    "query": "Which Raptor tied his career scoring high against Denver?",
+    "as_of": "2026-11-30T03:49:12+00:00",
+    "expected": [
+      "news:4523"
+    ]
+  },
+  {
+    "id": "atlanta-washington",
+    "category": "recap",
+    "query": "Who led Atlanta past Washington in the NBA Cup with 28 points?",
+    "as_of": "2026-11-07T04:55:40+00:00",
+    "expected": [
+      "local:260",
+      "local:255"
+    ]
+  },
+  {
+    "id": "bulls-final-spot",
+    "category": "personnel",
+    "query": "Who filled the last place on Chicago\u2019s active roster?",
+    "as_of": "2026-11-13T22:14:12+00:00",
+    "expected": [
+      "news:653"
+    ]
+  },
+  {
+    "id": "smart-discipline",
+    "category": "personnel",
+    "query": "How many games did the league ban Marcus Smart for after the Charles Bassey incident?",
+    "as_of": "2026-11-13T01:41:57+00:00",
+    "expected": [
+      "news:427",
+      "news:429"
+    ]
+  },
+  {
+    "id": "clippers-deadline",
+    "category": "personnel",
+    "query": "Which Los Angeles team was reported to be preparing to sell before February\u2019s deadline?",
+    "as_of": "2026-11-23T11:30:54+00:00",
+    "expected": [
+      "news:2809"
+    ]
+  },
+  {
+    "id": "multiple-team-rumors",
+    "category": "personnel",
+    "query": "Find the roundup that discussed possible moves by the Lakers, Celtics and Warriors.",
+    "as_of": "2026-11-23T09:59:00+00:00",
+    "expected": [
+      "news:2810"
+    ]
+  },
+  {
+    "id": "bronny-rumor",
+    "category": "personnel",
+    "query": "Was there reporting that the Lakers might move Bronny James?",
+    "as_of": "2026-11-27T06:31:00+00:00",
+    "expected": [
+      "news:3765"
+    ]
+  },
+  {
+    "id": "hart-contract",
+    "category": "personnel",
+    "query": "What article linked Josh Hart\u2019s slow start to questions over his next deal?",
+    "as_of": "2026-11-16T07:59:40+00:00",
+    "expected": [
+      "news:1049"
+    ]
+  },
+  {
+    "id": "washington-interim",
+    "category": "personnel",
+    "query": "Who took over the Wizards bench on an interim basis?",
+    "as_of": "2026-11-29T07:55:53+00:00",
+    "expected": [
+      "news:4267",
+      "news:4269",
+      "news:4270"
+    ]
+  },
+  {
+    "id": "washington-coach-change",
+    "category": "personnel",
+    "query": "Find the league roundup that covers Washington dismissing its coach and the Cup reaching the knockouts.",
+    "as_of": "2026-11-30T13:06:36+00:00",
+    "expected": [
+      "news:4499"
+    ]
+  },
+  {
+    "id": "delayed-cavs-starters",
+    "category": "personnel",
+    "query": "Why did Cleveland field a lineup without its usual five against Dallas?",
+    "as_of": "2026-11-15T03:15:19+00:00",
+    "expected": [
+      "news:848"
+    ]
+  },
+  {
+    "id": "knicks-lineup-hart",
+    "category": "personnel",
+    "query": "Find the report on New York\u2019s starting five against Milwaukee after the update on Hart.",
+    "as_of": "2026-11-11T02:09:20+00:00",
+    "expected": [
+      "local:630"
+    ]
+  },
+  {
+    "id": "dadiet-and-clifford",
+    "category": "personnel",
+    "query": "Find reporting that links Oklahoma City\u2019s Nique Clifford move to Pacome Dadiet\u2019s Knicks situation.",
+    "as_of": "2026-11-10T19:15:00+00:00",
+    "expected": [
+      "local:418"
+    ]
+  },
+  {
+    "id": "knicks-guard-minutes",
+    "category": "personnel",
+    "query": "Which Knicks guard took over down the stretch against Cleveland?",
+    "as_of": "2026-11-26T05:34:58+00:00",
+    "expected": [
+      "news:3775",
+      "news:3508"
+    ]
+  },
+  {
+    "id": "harden-role",
+    "category": "personnel",
+    "query": "Find coverage of how James Harden\u2019s role changed alongside his 51-point performance.",
+    "as_of": "2026-11-21T07:18:48+00:00",
+    "expected": [
+      "news:2313"
+    ]
+  },
+  {
+    "id": "murray-rumor",
+    "category": "personnel",
+    "query": "Where were Jamal Murray and Draymond Green discussed as subjects of trade chatter?",
+    "as_of": "2026-11-09T00:30:00+00:00",
+    "expected": [
+      "local:231"
+    ]
+  },
+  {
+    "id": "celtics-new-addition",
+    "category": "personnel",
+    "query": "Which new Boston addition scored against his former Philadelphia team?",
+    "as_of": "2026-11-11T05:26:49+00:00",
+    "expected": [
+      "local:622"
+    ]
+  },
+  {
+    "id": "westbrook-mentor",
+    "category": "general",
+    "query": "Which former UCLA player was described as an example for younger pros?",
+    "as_of": "2026-11-08T16:25:17+00:00",
+    "expected": [
+      "local:15"
+    ]
+  },
+  {
+    "id": "carr-first-bucket",
+    "category": "general",
+    "query": "Who tried to get Lakers rookie Cameron Carr his first points in the league?",
+    "as_of": "2026-11-10T07:20:38+00:00",
+    "expected": [
+      "local:220"
+    ]
+  },
+  {
+    "id": "luka-mvp",
+    "category": "general",
+    "query": "Find coverage of how Luka\u2019s early play put him in the MVP conversation.",
+    "as_of": "2026-11-16T08:53:32+00:00",
+    "expected": [
+      "news:1046"
+    ]
+  },
+  {
+    "id": "league-travel",
+    "category": "general",
+    "query": "Find the piece on a nationwide ground stop disrupting basketball and other sports travel.",
+    "as_of": "2026-11-14T06:01:06+00:00",
+    "expected": [
+      "news:639"
+    ]
+  },
+  {
+    "id": "redick-defense",
+    "category": "general",
+    "query": "What did JJ Redick say about Doncic\u2019s progress on the defensive end?",
+    "as_of": "2026-11-18T07:13:55+00:00",
+    "expected": [
+      "news:1553"
+    ]
+  },
+  {
+    "id": "brooks-booker",
+    "category": "general",
+    "query": "Which two Suns split the scoring lead against the Kings as Sacramento\u2019s skid continued?",
+    "as_of": "2026-11-19T07:53:15+00:00",
+    "expected": [
+      "news:1834"
+    ]
+  },
+  {
+    "id": "philadelphia-clutch",
+    "category": "general",
+    "query": "What story reported Philly stayed undefeated in close finishes after playing Orlando?",
+    "as_of": "2026-11-19T07:39:59+00:00",
+    "expected": [
+      "news:2055"
+    ]
+  },
+  {
+    "id": "kerr-steph-shot",
+    "category": "general",
+    "query": "Find Kerr\u2019s reaction to a difficult Curry shot against Orlando.",
+    "as_of": "2026-11-08T20:21:48+00:00",
+    "expected": [
+      "local:35"
+    ]
+  },
+  {
+    "id": "cup-lakers-path",
+    "category": "general",
+    "query": "What needed to happen for Los Angeles to make the NBA Cup elimination rounds?",
+    "as_of": "2026-11-27T07:58:37+00:00",
+    "expected": [
+      "news:3762"
+    ]
+  },
+  {
+    "id": "portland-takeaways",
+    "category": "general",
+    "query": "Find Joe Freeman\u2019s analysis of the Portland Cup win against San Antonio.",
+    "as_of": "2026-11-26T08:18:00+00:00",
+    "expected": [
+      "news:3523"
+    ]
+  },
+  {
+    "id": "harden-praise",
+    "category": "general",
+    "query": "Which Cleveland coach called James Harden a top-ten player after his big scoring night?",
+    "as_of": "2026-11-21T06:08:23+00:00",
+    "expected": [
+      "news:2295"
+    ]
+  },
+  {
+    "id": "lendeborg-celebration",
+    "category": "general",
+    "query": "Which Warriors rookie admitted copying Curry\u2019s celebration after a three backfired?",
+    "as_of": "2026-11-10T19:02:04+00:00",
+    "expected": [
+      "local:425"
+    ]
+  },
+  {
+    "id": "lendeborg-clippers",
+    "category": "general",
+    "query": "Find a teammate\u2019s account of how Yaxel Lendeborg rescued Golden State against the Clippers.",
+    "as_of": "2026-11-30T13:00:00+00:00",
+    "expected": [
+      "news:4506"
+    ]
+  },
+  {
+    "id": "pistons-small-ball",
+    "category": "general",
+    "query": "Why did Detroit use a smaller lineup when Washington went big?",
+    "as_of": "2026-11-10T13:00:00+00:00",
+    "expected": [
+      "local:500"
+    ]
+  },
+  {
+    "id": "jokic-extension",
+    "category": "general",
+    "query": "Find the report suggesting Nikola Jokic might decline a Denver extension if the team kept struggling.",
+    "as_of": "2026-11-10T10:08:20+00:00",
+    "expected": [
+      "local:215"
+    ]
+  },
+  {
+    "id": "curry-rockets-injury",
+    "category": "injury",
+    "query": "What happened to Steph Curry in the Golden State game with Houston?",
+    "as_of": "2026-11-12T08:06:22+00:00",
+    "expected": [
+      "news:185",
+      "news:183"
+    ]
+  },
+  {
+    "id": "adebayo-hip",
+    "category": "injury",
+    "query": "Why did Spoelstra sit Bam Adebayo with a hip issue?",
+    "as_of": "2026-11-17T05:55:01+00:00",
+    "expected": [
+      "news:1305"
+    ]
+  },
+  {
+    "id": "austin-kings-news",
+    "category": "injury",
+    "query": "Find the Friday injury update on Reaves before the Lakers played Sacramento.",
+    "as_of": "2026-11-20T03:11:13+00:00",
+    "expected": [
+      "news:2333"
+    ]
+  },
+  {
+    "id": "raptors-three-out",
+    "category": "injury",
+    "query": "Which three Raptors were unavailable against Memphis?",
+    "as_of": "2026-11-10T14:50:13+00:00",
+    "expected": [
+      "local:490",
+      "local:495"
+    ]
+  },
+  {
+    "id": "goodwin-downgraded",
+    "category": "injury",
+    "query": "Which Phoenix player did the team downgrade before facing San Antonio?",
+    "as_of": "2026-11-10T02:39:18+00:00",
+    "expected": [
+      "local:240"
+    ]
+  },
+  {
+    "id": "vassell-replacement",
+    "category": "injury",
+    "query": "Who was likely to replace the injured Devin Vassell in the Spurs lineup against Phoenix?",
+    "as_of": "2026-11-10T00:32:32+00:00",
+    "expected": [
+      "local:241"
+    ]
+  },
+  {
+    "id": "edwards-return-advice",
+    "category": "injury",
+    "query": "Find the report cautioning Anthony Edwards against coming back too quickly.",
+    "as_of": "2026-11-23T12:06:56+00:00",
+    "expected": [
+      "news:2807"
+    ]
+  },
+  {
+    "id": "hannessteinbach-2026-11-06",
+    "category": "injury",
+    "query": "Was Hannes Steinbach able to suit up in the Boston\u2013Charlotte game on Nov. 6?",
+    "as_of": "2026-11-06T20:00:00-05:00",
+    "expected": [
+      "nba:2026-11-06_06_00PM:hannessteinbach:BOS@CHA:2026-11-06"
+    ]
+  },
+  {
+    "id": "calebmartin-2026-11-08",
+    "category": "injury",
+    "query": "Could Caleb Martin play Brooklyn on Nov. 8?",
+    "as_of": "2026-11-08T20:00:00-05:00",
+    "expected": [
+      "nba:2026-11-08_06_00PM:calebmartin:BKN@DAL:2026-11-08"
+    ]
+  },
+  {
+    "id": "treymurphy-2026-11-11",
+    "category": "injury",
+    "query": "How likely was Trey Murphy III to play Brooklyn on Nov. 11?",
+    "as_of": "2026-11-11T20:00:00-05:00",
+    "expected": [
+      "nba:2026-11-11_06_00PM:treymurphy:BKN@NOP:2026-11-11"
+    ]
+  },
+  {
+    "id": "brandoningram-2026-11-15",
+    "category": "injury",
+    "query": "Did Brandon Ingram have clearance to play Charlotte on Nov. 15?",
+    "as_of": "2026-11-15T20:00:00-05:00",
+    "expected": [
+      "nba:2026-11-15_06_00PM:brandoningram:CHA@LAC:2026-11-15"
+    ]
+  },
+  {
+    "id": "zachedey-2026-11-16",
+    "category": "injury",
+    "query": "Could Zach Edey take the floor against Washington on Nov. 16?",
+    "as_of": "2026-11-16T20:00:00-05:00",
+    "expected": [
+      "nba:2026-11-16_06_00PM:zachedey:MEM@WAS:2026-11-16"
+    ]
+  },
+  {
+    "id": "jalenwilliams-2026-11-22",
+    "category": "injury",
+    "query": "What was Jalen Williams\u2019s playing status against Miami on Nov. 22?",
+    "as_of": "2026-11-22T20:00:00-05:00",
+    "expected": [
+      "nba:2026-11-22_06_00PM:jalenwilliams:OKC@MIA:2026-11-22"
+    ]
+  },
+  {
+    "id": "jalenbrunson-2026-11-25",
+    "category": "injury",
+    "query": "Was Jalen Brunson expected to go against the Cavaliers on Nov. 25?",
+    "as_of": "2026-11-25T20:00:00-05:00",
+    "expected": [
+      "nba:2026-11-25_06_00PM:jalenbrunson:CLE@NYK:2026-11-25"
+    ]
+  },
+  {
+    "id": "christianbraun-2026-12-02",
+    "category": "injury",
+    "query": "How certain was Christian Braun to face the 76ers on Dec. 2?",
+    "as_of": "2026-12-02T20:00:00-05:00",
+    "expected": [
+      "nba:2026-12-02_06_00PM:christianbraun:DEN@PHI:2026-12-02"
+    ]
+  }
+]
