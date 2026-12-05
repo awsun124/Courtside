@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .run_news import grade_case
 from ..database import database_setting
-from ..investigation import InvestigationSettings, evidence_id, suspicious_text
+from ..investigation import EvidenceTools, InvestigationSettings, evidence_id, suspicious_text
 from ..storage import read_briefings, read_run
 from scripts.validate_gdelt import canonical_url
 
@@ -50,12 +50,25 @@ def evaluate_saved(briefing, result):
     rows = []
     for story in briefing['candidates']:
         case = make_case(briefing, result, story)
+        record = story.get('investigation', {})
+        supplemental = record.get('supplemental_evidence_id')
+        valid_supplemental = True
+        if supplemental:
+            target_ids = case['expected']['allowed_citation_article_ids']
+            tools = EvidenceTools(result, briefing, [])
+            valid_supplemental = tools.verified_addition(supplemental, target_ids) and any(
+                step.get('search_method') == 'semantic' and supplemental in step.get('matched_evidence_ids', [])
+                for step in record.get('activity', [])
+            )
+            if valid_supplemental:
+                target_ids.append(supplemental)
+                case['input']['target_article_ids'].append(supplemental)
         output = {**briefing, 'candidates': [story], 'stories': [story]}
         checks = grade_case(case, output, output, settings)
         # No pre-investigation snapshot or labeled expectations exists for a live run.
         for key in ('rankings_unchanged', 'expected_summary_presence', 'quarantine_expectations', 'reporting_group_count'):
             checks.pop(key, None)
-        record = story.get('investigation', {})
+        checks['supplemental_matches_story'] = valid_supplemental
         activity = record.get('activity', [])
         checks['story_steps_within_limit'] = len(activity) <= settings.max_steps_per_story
         checks['retrievals_within_limit'] = sum(step.get('tool') == 'retrieve_material' for step in activity) <= settings.max_articles_per_story

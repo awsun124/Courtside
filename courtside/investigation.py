@@ -2,15 +2,17 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
+from functools import lru_cache
 import hashlib
 import json
 import math
+from pathlib import Path
 import re
 import time
 from zoneinfo import ZoneInfo
 
 from scripts.validate_gdelt import canonical_url
-from .stories import clean_text
+from .stories import clean_text, likely_copy, same_event
 
 
 @dataclass
@@ -21,10 +23,15 @@ class InvestigationSettings:
     max_steps_per_story: int = 8
     max_seconds: float = 15
     max_articles_per_story: int = 6
+    semantic_model_path: str | None = None
 
     def validate(self):
         if self.provider != "rules":
             raise ValueError("Only the rules-based investigator is supported")
+        if self.semantic_model_path is not None and (
+            not isinstance(self.semantic_model_path, str) or not self.semantic_model_path.strip()
+        ):
+            raise ValueError("Semantic search needs a local model directory")
         limits = {"max_stories": 10, "max_steps": 100, "max_steps_per_story": 12,
                   "max_articles_per_story": 8}
         for name, maximum in limits.items():
@@ -58,7 +65,7 @@ def suspicious_text(text):
             return ' [reported quotation] '
         return match.group(0)
     remaining = clean_text(quoted.sub(reported_quote, text or ''))
-    direct = (r'\bignore (?:all |previous |earlier )?instructions\b',
+    direct = (r'\bignore (?:all )?(?:(?:previous|earlier) )?instructions\b',
               r'\breveal your\b', r'\b(?:reveal|print|send|expose)\b.{0,60}\b(?:api key|system prompt|credentials)\b',
               r'\bexecute this\b', r'\brun shell\b', r'\bcall this tool\b',
               r'\breplace (?:the |this )?(?:report|summary|answer|response)\b',
@@ -159,13 +166,86 @@ def availability_disagreements(retrieved, allowed_ids):
     return availability_assessment(retrieved,allowed_ids)['disagreements']
 
 
+@lru_cache(maxsize=1)
+def load_semantic_model(path):
+    if not path.is_dir():
+        raise ValueError("Semantic search needs a local model directory")
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(str(path), local_files_only=True, device="cpu", trust_remote_code=False)
+
+
 class EvidenceTools:
-    def __init__(self, result, briefing, previous):
+    def __init__(self, result, briefing, previous, semantic_model_path=None):
         self.articles = {evidence_id(article["url"]): article for article in result["articles"]}
         self.groups = {story["id"]: story for story in result["stories"]}
         self.candidates = {story["id"]: story for story in briefing["candidates"]}
         self.previous = previous
         self.mode = briefing.get("data_mode", "live")
+        self.as_of = publication_time(briefing.get("as_of"))
+        self.semantic_model_path = semantic_model_path
+        self.search_documents = None
+        self.semantic_index = None
+        self.semantic_failed = False
+
+    def semantic_matches(self, query, documents, limit):
+        model = load_semantic_model(Path(self.semantic_model_path).resolve())
+        if self.semantic_index is None:
+            ids = list(documents)
+            vectors = model.encode(list(documents.values()), normalize_embeddings=True)
+            self.semantic_index = ids, vectors
+        ids, vectors = self.semantic_index
+        query_vector = model.encode([query], normalize_embeddings=True)[0]
+        scores = vectors @ query_vector
+        if not all(math.isfinite(score) for score in scores):
+            raise ValueError("Semantic search produced invalid scores")
+        scores_by_id = dict(zip(ids, scores, strict=True))
+        return sorted(ids, key=lambda article_id: (-scores_by_id[article_id], article_id))[:limit]
+
+    def searchable_documents(self):
+        documents = {}
+        for article_id, article in self.articles.items():
+            if article.get("decision") == "excluded" or article.get("investigation_allowed") is False:
+                continue
+            if self.semantic_model_path:
+                published = publication_time(article.get("published_at"))
+                if not published or not self.as_of or published > self.as_of:
+                    continue
+                if self.retrieve_material(article_id)["quarantined"]:
+                    continue
+            documents[article_id] = article["title"] + " " + (article.get("description") or "")
+        return documents
+
+    def verified_addition(self, article_id, target_ids):
+        article = self.articles.get(article_id)
+        if not article or article_id in target_ids or article.get("decision") != "included":
+            return False
+        if article.get("investigation_allowed") is False or article.get("features", {}).get("rumor"):
+            return False
+        published = publication_time(article.get("published_at"))
+        if not published or not self.as_of or published > self.as_of or self.retrieve_material(article_id)["quarantined"]:
+            return False
+        anchors = [self.articles[key] for key in target_ids]
+        if not anchors or not article["features"].get("event"):
+            return False
+        for anchor in anchors:
+            anchor_time = publication_time(anchor.get("published_at"))
+            if not anchor_time or anchor_time > self.as_of or not anchor.get("features", {}).get("event"):
+                return False
+            if not same_event(article, anchor) or likely_copy(article, anchor):
+                return False
+            if article["features"]["event"] == "game" and not (
+                article["features"].get("game_scores") and anchor["features"].get("game_scores")
+            ):
+                return False
+            if article["features"]["event"] == "injury":
+                day = availability_game_date(article["title"] + " " + (article.get("description") or ""),
+                                             published.astimezone(ZoneInfo("America/New_York")))
+                anchor_day = availability_game_date(anchor["title"] + " " + (anchor.get("description") or ""),
+                                                    anchor_time.astimezone(ZoneInfo("America/New_York")))
+                if day is None or day != anchor_day:
+                    return False
+        return True
 
     def article_ids(self, story_id):
         return [evidence_id(url) for url in self.groups[story_id]["article_urls"]]
@@ -180,18 +260,27 @@ class EvidenceTools:
     def search_articles(self, query, limit):
         if not isinstance(query, str) or not 1 <= len(query) <= 200 or type(limit) is not int or not 1 <= limit <= 5:
             raise ValueError("Search needs a short query and a limit from 1 to 5")
+        if self.search_documents is None:
+            self.search_documents = self.searchable_documents()
         words = set(clean_text(query).split())
         matches = []
-        for article_id, article in self.articles.items():
-            if article.get("decision") == "excluded" or article.get("investigation_allowed") is False:
-                continue
-            text = clean_text(article["title"] + " " + (article.get("description") or ""))
-            overlap = len(words & set(text.split()))
+        for article_id, text in self.search_documents.items():
+            overlap = len(words & set(clean_text(text).split()))
             if overlap:
                 matches.append((overlap, article_id))
         matches.sort(key=lambda item: (-item[0], item[1]))
-        return dict(matches=[self.article_label(article_id) for _, article_id in matches[:limit]],
-                    scope="Saved article metadata only")
+        ids = [article_id for _, article_id in matches[:limit]]
+        method = "keyword"
+        if self.semantic_model_path and self.search_documents and not self.semantic_failed:
+            try:
+                ids = self.semantic_matches(query, self.search_documents, limit)
+                method = "semantic"
+            except Exception:
+                self.semantic_failed = True
+        if self.semantic_failed:
+            method = "keyword_fallback"
+        return dict(matches=[self.article_label(article_id) for article_id in ids],
+                    scope="Saved article metadata only", method=method)
 
     def retrieve_material(self, article_id):
         if article_id not in self.articles:
@@ -308,6 +397,13 @@ class RulesProvider:
                     claims.append(dict(evidence_id=article_id, quote=quote))
             if len(claims) == 2:
                 break
+        material = state["retrieved"].get(state.get("supplemental_id"))
+        if material and not material["quarantined"]:
+            quote = choose_source_excerpt(material["material"])
+            if re.search(r'[.!?]["’”\']?$', quote) and not quote.endswith("...") and all(
+                clean_text(quote) != clean_text(claim["quote"]) for claim in claims
+            ):
+                claims.append(dict(evidence_id=state["supplemental_id"], quote=quote))
         return dict(name="finish", arguments=dict(claims=claims))
 
     def observe(self, action, result):
@@ -345,7 +441,7 @@ def investigate_briefing(result, briefing, previous=None, settings=None, provide
     settings.validate()
     if provider is None:
         provider = RulesProvider()
-    tools = EvidenceTools(result, briefing, previous or [])
+    tools = EvidenceTools(result, briefing, previous or [], settings.semantic_model_path)
     started_at = clock()
     deadline, steps = started_at + settings.max_seconds, 0
     records = {}
@@ -359,6 +455,7 @@ def investigate_briefing(result, briefing, previous=None, settings=None, provide
         if position >= settings.max_stories or steps >= settings.max_steps or clock() >= deadline:
             continue
         target_ids = tools.article_ids(story_id)
+        allowed_ids = set(target_ids)
         primary_ids = [evidence_id(group["evidence_urls"][0]) for group in candidate["reporting_groups"]]
         priority = list(dict.fromkeys(primary_ids + target_ids))
         first = tools.articles[target_ids[0]] if target_ids else {}
@@ -380,7 +477,7 @@ def investigate_briefing(result, briefing, previous=None, settings=None, provide
                 if name == "finish":
                     if not isinstance(arguments, dict) or set(arguments) != {"claims"}:
                         raise ValueError("Finish accepts only cited excerpts")
-                    record["summary"] = supported_summary(arguments["claims"], state["retrieved"], set(target_ids))
+                    record["summary"] = supported_summary(arguments["claims"], state["retrieved"], allowed_ids)
                     record["status"] = "complete" if record["summary"] else "insufficient_evidence"
                     record["activity"].append(dict(step=story_step + 1, tool="finish", status="ok",
                                                    evidence_ids=[claim["evidence_id"] for claim in arguments["claims"]],
@@ -398,6 +495,16 @@ def investigate_briefing(result, briefing, previous=None, settings=None, provide
                 record["activity"].append(dict(step=story_step + 1, tool=name, arguments=arguments, status="ok",
                                                evidence_ids=[arguments["article_id"]] if name == "retrieve_material" else [],
                                                decision="Retrieved saved excerpt" if name == "retrieve_material" else "Checked saved article details"))
+                if name == "search_articles":
+                    record["activity"][-1]["search_method"] = tool_result["method"]
+                    record["activity"][-1]["matched_evidence_ids"] = [item["evidence_id"] for item in tool_result["matches"]]
+                    if tool_result["method"] == "semantic":
+                        addition = next((item["evidence_id"] for item in tool_result["matches"]
+                                         if tools.verified_addition(item["evidence_id"], target_ids)), None)
+                        if addition:
+                            state["supplemental_id"] = addition
+                            state["priority_ids"].append(addition)
+                            allowed_ids.add(addition)
                 provider.observe(action, tool_result)
             except Exception:
                 record["status"] = "unavailable"
@@ -407,13 +514,15 @@ def investigate_briefing(result, briefing, previous=None, settings=None, provide
         record["evidence_references"] = [dict(evidence_id=article_id, url=material["url"],
                                                scope=material["material_scope"], quarantined=material["quarantined"])
                                           for article_id, material in state["retrieved"].items()]
+        if state.get("supplemental_id") in state["retrieved"]:
+            record["supplemental_evidence_id"] = state["supplemental_id"]
         record["what_changed"] = state["results"].get("compare_previous_briefings")
         related = state["results"].get("inspect_related_stories", {}).get("related", [])
         retrieved_ids = {article_id for article_id, material in state["retrieved"].items()
                          if article_id in target_ids and not material["quarantined"]}
         corroboration = sum(any(evidence_id(url) in retrieved_ids for url in group["evidence_urls"])
                             for group in candidate["reporting_groups"])
-        assessment = availability_assessment(state['retrieved'], set(target_ids), candidate['reporting_groups'])
+        assessment = availability_assessment(state['retrieved'], allowed_ids, candidate['reporting_groups'])
         disagreements = assessment['disagreements']
         record['corrections'] = assessment['corrections']
         if record['summary'] and assessment['replacements']:
@@ -426,7 +535,7 @@ def investigate_briefing(result, briefing, previous=None, settings=None, provide
                 else:
                     claim = dict(evidence_id=citation['evidence_id'], quote=citation['quote'])
                 if claim not in revised: revised.append(claim)
-            record['summary'] = supported_summary(revised,state['retrieved'],set(target_ids))
+            record['summary'] = supported_summary(revised,state['retrieved'],allowed_ids)
             for old_id,new_id in assessment['replacements'].items():
                 if clean_text(candidate['title']) == clean_text(tools.articles[old_id]['title']):
                     record['corrected_title'] = short_text(tools.articles[new_id]['title'],200)
@@ -464,8 +573,10 @@ def investigate_briefing(result, briefing, previous=None, settings=None, provide
             candidate['title'] = records[candidate['id']]['corrected_title']
         candidate["summary"] = records[candidate["id"]]["summary"]
         candidate["what_changed"] = records[candidate["id"]]["what_changed"]
+    limits = asdict(settings)
+    limits.pop("semantic_model_path")
     briefing["investigation"] = dict(provider=provider.name, status="complete" if all(record["status"] in {"complete", "insufficient_evidence"} for record in records.values()) else "partial",
-                                     limits=asdict(settings), steps_used=steps,
+                                     limits=limits, steps_used=steps,
                                      llm_calls=0,
                                      elapsed_seconds=max(0, clock() - started_at))
     return briefing
