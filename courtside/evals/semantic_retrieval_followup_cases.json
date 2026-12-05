@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lukadoncic",
+    "query": "Was Luka Don\u010di\u0107 cleared for the Lakers game against Detroit?",
+    "as_of": "2026-11-08T17:30:00-05:00",
+    "expected": [
+      "nba:2026-11-08_05_15PM:lukadoncic:LAL@DET:2026-11-08"
+    ]
+  },
+  {
+    "id": "jalenduren",
+    "query": "Could Jalen Duren take the floor against the Lakers?",
+    "as_of": "2026-11-08T17:30:00-05:00",
+    "expected": [
+      "nba:2026-11-08_05_15PM:jalenduren:LAL@DET:2026-11-08"
+    ]
+  },
+  {
+    "id": "egordemin",
+    "query": "What was Egor Demin\u2019s availability against Dallas?",
+    "as_of": "2026-11-08T17:30:00-05:00",
+    "expected": [
+      "nba:2026-11-08_05_15PM:egordemin:BKN@DAL:2026-11-08"
+    ]
+  },
+  {
+    "id": "derecklively",
+    "query": "Was Dereck Lively II expected to suit up against Brooklyn?",
+    "as_of": "2026-11-08T17:30:00-05:00",
+    "expected": [
+      "nba:2026-11-08_05_15PM:derecklively:BKN@DAL:2026-11-08"
+    ]
+  },
+  {
+    "id": "garytrent",
+    "query": "How likely was Gary Trent Jr. to play against Boston?",
+    "as_of": "2026-11-08T17:30:00-05:00",
+    "expected": [
+      "nba:2026-11-08_05_15PM:garytrent:BOS@MIL:2026-11-08"
+    ]
+  },
+  {
+    "id": "keeganmurray",
+    "query": "Was Keegan Murray available against Miami?",
+    "as_of": "2026-11-08T17:30:00-05:00",
+    "expected": [
+      "nba:2026-11-08_05_15PM:keeganmurray:MIA@SAC:2026-11-08"
+    ]
+  }
+]
